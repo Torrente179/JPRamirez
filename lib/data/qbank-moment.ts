@@ -1,7 +1,7 @@
 import type { Text } from "@/lib/i18n";
 
 /**
- * The number that fills the page after the hero. It is the same figure as in
+ * The number that fills the top of the Projects page. It is the same figure as in
  * QBank's summary in projects.ts; change both together.
  */
 export const qbankMoment: { figure: Text; caption: Text; body: Text } = {

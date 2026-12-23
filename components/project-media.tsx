@@ -12,7 +12,7 @@ const sizes: Record<Variant, string> = {
 };
 
 /**
- * A project's picture. The same `name` is used on Home, Projects and the case
+ * A project's picture. The same `name` is used on Projects and the case
  * study, so the browser morphs it from one to the other during navigation.
  */
 export function ProjectMedia({

@@ -51,10 +51,10 @@ export type Project<S = string> = {
   link?: string;
   /** button text for the live link; defaults to the host */
   linkLabel?: S;
-  /** featured projects get a large row on the Projects page; the rest share a grid */
+  /** featured projects get a scene of their own on the Projects page; the rest share a grid */
   featured: boolean;
-  /** something to try, shown on Home and after the write-up */
-  demo?: "assistant" | "planner";
+  /** something to try on the Projects page, linked from the case study */
+  demo?: { id: "try-assistant" | "try-planner"; label: S };
   media: ProjectMedia<S>;
   gallery?: GalleryShot<S>[];
   /** tiny pre-blurred image used as the page's light */
@@ -130,7 +130,7 @@ export const projects: Project<Text>[] = [
     stack: ["WordPress", "PHP", "JavaScript", "Python", "Postgres"],
     status: "Private beta",
     featured: true,
-    demo: "assistant",
+    demo: { id: "try-assistant", label: { en: "Try a sample chat", es: "Prueba un chat de ejemplo" } },
     media: {
       src: "/images/projects/abs-home.jpg",
       alt: {
@@ -204,7 +204,7 @@ export const projects: Project<Text>[] = [
     stack: ["Astro", "JavaScript", "three.js", "WebAssembly", "Cloudflare R2", "Vercel"],
     status: "In development",
     featured: true,
-    demo: "planner",
+    demo: { id: "try-planner", label: { en: "Make a cover", es: "Haz una tapa" } },
     media: {
       src: "/images/projects/efe16-finished.jpg",
       alt: {

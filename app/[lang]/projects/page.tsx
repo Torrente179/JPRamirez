@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ambient } from "@/components/ambient";
+import { AssistantScene } from "@/components/assistant-scene";
 import { PageHero } from "@/components/page-hero";
-import { ProjectMedia } from "@/components/project-media";
+import { PlannerScene } from "@/components/planner-scene";
 import { ProjectTile } from "@/components/project-tile";
+import { QbankMoment } from "@/components/qbank-moment";
 import { SectionHeading } from "@/components/section-heading";
-import { StatusLabel, statusColor } from "@/components/status-chip";
+import { statusColor } from "@/components/status-chip";
 import {
   clientWork as clientWorkData,
-  projectHost,
   projects as projectData,
   type ProjectStatus,
 } from "@/lib/data/projects";
@@ -30,9 +31,7 @@ const copy = {
     "Private beta": { en: "{n} in private beta", es: "{n} en beta privada" },
     "In development": { en: "{n} in development", es: "{n} en desarrollo" },
   } satisfies Record<ProjectStatus, { en: string; es: string }>,
-  list: { en: "My projects", es: "Mis proyectos" },
   apps: { en: "Apps I run", es: "Apps que mantengo" },
-  caseStudyOf: { en: "{name} case study", es: "Caso de estudio de {name}" },
   caseStudy: { en: "Case study", es: "Caso de estudio" },
   clientWork: { en: "Client work", es: "Trabajo para clientes" },
   clientWorkAside: {
@@ -55,7 +54,6 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
   const t = localize(copy, lang);
   const projects = localize(projectData, lang);
   const clientWork = localize(clientWorkData, lang);
-  const featured = projects.filter((p) => p.featured);
   const apps = projects.filter((p) => !p.featured);
   const statuses = (Object.keys(t.counts) as ProjectStatus[])
     .map((status) => ({ status, n: projects.filter((p) => p.status === status).length }))
@@ -75,59 +73,11 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
         ))}
       </PageHero>
 
-      <section aria-label={t.list} className="mx-auto flex max-w-7xl flex-col gap-24 px-4 pt-6 sm:px-8 md:gap-36">
-        {featured.map((project, i) => (
-          <article
-            key={project.slug}
-            className={cn(
-              "grid items-center gap-x-16 gap-y-8 [perspective:1800px] lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]",
-              i % 2 === 1 && "lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]",
-            )}
-          >
-            <Link
-              href={localePath(lang, `/projects/${project.slug}`)}
-              aria-label={fill(t.caseStudyOf, { name: project.name })}
-              data-reveal
-              className={cn(
-                "glass-2 block min-w-0 rounded-[26px] p-2.5 transition-transform duration-700 ease-[var(--ease)] lg:hover:[transform:rotateY(0deg)]",
-                i % 2 === 0
-                  ? "lg:[transform:rotateY(7deg)] lg:origin-right"
-                  : "lg:order-last lg:[transform:rotateY(-7deg)] lg:origin-left",
-              )}
-            >
-              <ProjectMedia project={project} variant="frame" preload={i === 0} />
-            </Link>
-
-            <div data-reveal className="min-w-0">
-              <StatusLabel status={project.status} lang={lang} />
-              <h2 className="mt-4 text-[clamp(2.6rem,4.6vw,4.25rem)] leading-none font-medium tracking-[-0.04em]">
-                {project.name}
-              </h2>
-              <p className="mt-3 text-[19px] leading-[1.45]">{project.tagline}.</p>
-              <p className="mt-3 text-base leading-[1.7] text-muted-foreground">{project.summary}</p>
-              <p className="mt-4 meta">{project.stack.slice(0, 6).join(" · ")}</p>
-              <div className="mt-7 flex flex-wrap gap-2.5">
-                <Link
-                  href={localePath(lang, `/projects/${project.slug}`)}
-                  className="btn btn-brand group"
-                >
-                  {t.caseStudy} <span aria-hidden className="arrow">→</span>
-                </Link>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost"
-                  >
-                    {project.linkLabel ?? projectHost(project.link)} ↗
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
+      <QbankMoment lang={lang} />
+      <AssistantScene lang={lang} />
+      <div className="scene-night-out">
+        <PlannerScene lang={lang} />
+      </div>
 
       <section className="mx-auto max-w-7xl px-4 pt-32 sm:px-8 md:pt-48">
         <SectionHeading title={t.apps} size="md" />

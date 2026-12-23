@@ -382,18 +382,154 @@ html:has(.shot-viewer[open]) {
   }
 }
 
+/* ---------- Home: the ride to Málaga ---------- */
+
+.ride {
+  position: relative;
+  isolation: isolate;
+}
+.ride-words {
+  position: relative;
+}
+.ride-stop {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+/* every stop starts on the same left edge as the rest of the page */
+.ride-text {
+  width: 100%;
+  padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+}
+.ride-text > * {
+  max-width: 520px;
+}
+.ride-still img,
+.ride-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Without motion or WebGL each stop is a full picture with its words on it. */
+.ride-stage {
+  display: none;
+}
+.ride-stop {
+  min-height: 100svh;
+  padding-block: 40svh 13svh;
+}
+.ride-still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+/* Shade behind the words, so a white line on the road never crosses the text.
+   It belongs to them and fades with them. */
+.ride-text {
+  position: relative;
+}
+.ride-text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -110px auto -150px 0;
+  width: min(100%, max(1rem, calc((100vw - 80rem) / 2 + 2rem)) + 760px);
+  background: radial-gradient(
+    ellipse 62% 50% at 34% 50%,
+    rgba(10, 8, 7, 0.86) 0 35%,
+    rgba(10, 8, 7, 0.5) 68%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ride:not([data-still]) {
+    .ride-stage {
+      display: block;
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+      overflow: clip;
+    }
+    .ride-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 900ms var(--ease);
+    }
+    &[data-ready] .ride-canvas {
+      opacity: 1;
+    }
+    .ride-still {
+      display: none;
+    }
+    .ride-words {
+      margin-top: -100lvh;
+      padding-block: 42svh 46svh;
+    }
+    .ride-stop {
+      min-height: 98svh;
+      padding-block: 16svh 0;
+    }
+    .ride-text {
+      position: sticky;
+      bottom: 13svh;
+    }
+    /* the page's own dark, over the first and last bit of road */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      z-index: 1;
+      height: 30svh;
+      pointer-events: none;
+    }
+    &::before {
+      top: 0;
+      background: linear-gradient(var(--bg), transparent);
+    }
+    &::after {
+      bottom: 0;
+      background: linear-gradient(transparent, var(--bg));
+    }
+    .ride-words {
+      z-index: 2;
+    }
+  }
+}
+@media (max-width: 767px) {
+  /* the words are as wide as the screen, so the shade is too */
+  .ride-text::before {
+    inset: -84px 0 -150px;
+    width: auto;
+    background: linear-gradient(
+      transparent,
+      rgba(10, 8, 7, 0.8) 110px calc(100% - 130px),
+      transparent
+    );
+  }
+  /* clear of the tab bar */
+  .ride-stop {
+    padding-bottom: 17svh;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ride:not([data-still]) .ride-text {
+      bottom: 17svh;
+    }
+  }
+}
+
 /* ---------- The assistant's night sky ---------- */
 
 .scene-night {
   background: linear-gradient(transparent, var(--night) 260px);
-}
-/* on a page of its own it also has to fade back out */
-.scene-night-alone {
-  background: linear-gradient(
-    transparent,
-    var(--night) 260px calc(100% - 200px),
-    transparent
-  );
 }
 .galaxy {
   position: absolute;

@@ -4,8 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import { Ambient } from "@/components/ambient";
-import { AssistantScene } from "@/components/assistant-scene";
-import { PlannerScene } from "@/components/planner-scene";
 import { ProjectMedia } from "@/components/project-media";
 import { ShotGallery } from "@/components/shot-gallery";
 import { ShotViewer } from "@/components/shot-viewer";
@@ -155,6 +153,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   {project.linkLabel ?? projectHost(project.link)} ↗
                 </a>
               )}
+              {project.demo && (
+                <Link href={`${localePath(lang, "/projects")}#${project.demo.id}`} className="btn btn-brand">
+                  {project.demo.label} <span aria-hidden className="arrow">→</span>
+                </Link>
+              )}
             </div>
           </div>
 
@@ -227,13 +230,6 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </p>
           <ShotGallery shots={gallery} offset={leadShot.length} lang={lang} />
         </section>
-      )}
-
-      {project.demo && (
-        <div className="pt-24 md:pt-32">
-          {project.demo === "assistant" && <AssistantScene lang={lang} intro={false} />}
-          {project.demo === "planner" && <PlannerScene lang={lang} intro={false} />}
-        </div>
       )}
 
       <nav

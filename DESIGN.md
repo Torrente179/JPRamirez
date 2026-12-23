@@ -12,7 +12,14 @@ page ends in it. A few elements are turned slightly in 3D so the page reads as
 layered space rather than flat cards. Text sits straight on the page wherever it
 can; a card has to earn its border (see Surfaces).
 
-Home is a hero and three scenes, each with its own light and one thing to do:
+**Home tells JP's story and Projects shows the work.** Nothing appears on both.
+
+Home is the hero and one scene, **the ride**: a motorcycle on the coast road to
+Málaga, starting in the hero's sunset and ending at night with the city across the
+bay. Scrolling is the throttle, and each road sign is a stop in JP's work. One stop
+points to Projects.
+
+Projects opens with three scenes, each with its own light and one thing to do:
 
 1. **Dusk.** QBank's 163,000 answered questions as big as the screen is wide, with
    the app running off the right edge.
@@ -20,15 +27,15 @@ Home is a hero and three scenes, each with its own light and one thing to do:
 3. **Paper.** Efe1:6 on a cream sheet, the one light surface on the site, with a
    planner cover that takes the visitor's name.
 
-After them come the smaller apps, experience and contact, all quiet.
+After them come the smaller apps and client work, both quiet.
 
 Each page gets one memorable moment; everything else stays quiet:
 
 | Page | The moment |
 |---|---|
-| Home | Giant "Ramirez" behind the cut-out portrait; glass intro card floating over it; mouse depth on desktop. Then the three scenes above |
-| Projects | Alternating rows for the three featured projects; each screenshot sits in a glass frame turned toward the text |
-| Case study | The project picture morphs from the list into a tilted hero (view transition). Clicking it opens the screenshot viewer. ABS Assistant and Efe1:6 end with their demo from Home |
+| Home | Giant "Ramirez" behind the cut-out portrait; glass intro card floating over it; mouse depth on desktop. Then the ride |
+| Projects | The three scenes above, one for each featured project |
+| Case study | The project picture morphs from the list into a tilted hero (view transition). Clicking it opens the screenshot viewer. ABS Assistant and Efe1:6 link to their demo on Projects |
 | Experience | Timeline where only the current role is a card; MemberDev's 31 sites in a native disclosure |
 | Now | Seven-stop study map; equal stops, no progress state |
 | Stack | Tools as plain grouped lists; the three "How I use AI" cards fan out in 3D |
@@ -43,7 +50,7 @@ Each page gets one memorable moment; everything else stays quiet:
 
 - Numbers use `.nums` (tabular).
 - No italic accent words, no rotating headline. The home line is a plain sentence.
-- One number per page may go past the type scale: `.moment-figure` on Home is
+- One number per page may go past the type scale: `.moment-figure` on Projects is
   `26.4vw`, the full width of the screen. On a phone and tablet the screenshot
   sits under it, on desktop it overlaps the last zeros but never the comma.
 - The cover maker loads three more faces (Kalnia, Fraunces, Ibarra Real Nova)
@@ -70,11 +77,13 @@ Single dark theme. Tokens live in `:root` in `app/globals.css`.
 
 Rules: don't add colors. Light comes from photographs (see Imagery), never from
 CSS gradients. The gradients that exist are the mask fades on ambient light, the
-fades in and out of the night, and the gold foil and shading on the planner,
+fades in and out of the night and the ride, the shade behind the ride's words, and the gold foil and shading on the planner,
 which is drawn as an object. Gold is not a site color.
 
 Night and paper each belong to one project. Don't reuse them for another section:
-they work because they appear once.
+they work because they appear once. The ride has its own colours in
+`components/ride/shaders.ts` (sunset, sea, asphalt, headlight); its signs use
+`--paper` and `--ink`.
 
 ## 4. Surfaces & layout
 
@@ -94,7 +103,7 @@ they work because they appear once.
   backdrop root, and a blur inside it has nothing behind it to blur.
 - Radii: 16–20px inner media, 22–28px cards, 30–32px large panels, pills `999px`.
   The paper sheet goes up to 56px.
-- All text on Home starts on the same left edge as `max-w-7xl`, also inside wider grids.
+- All text on Home and Projects starts on the same left edge as `max-w-7xl`, also inside wider grids.
 - 3D turns are static `rotateY`/`rotateX` of 6–14°, always on a direct child of a `perspective` parent (or with `perspective()` inside the transform). Straighten on hover.
 - Section rhythm: `pt-24`–`pt-40` between sections; generous is correct.
 
@@ -117,6 +126,16 @@ they work because they appear once.
   use CSS `filter: blur()` on large images. A light fills its section edge to edge
   and has faded out before the section ends, so there is never a seam.
   The home hero runs at full strength; page tops at 0.7, case studies at 0.6.
+- **The ride**: a three.js scene drawn entirely in code (`components/ride/`), with no
+  models or textures to download. `road.ts` holds the shape of the road and the
+  coast, `shaders.ts` the light, `scene.ts` puts it together. Everything fades into
+  one sky function, which is what keeps sea, hills and road in the same evening.
+  The stops, their words and their signs are in `lib/data/ride.ts`; company names and
+  dates come from the experience data.
+- **Ride stills**: `public/images/ride/*.webp`, one per stop in a wide and a tall
+  shape, for reduced motion and browsers without WebGL. Run
+  `node scripts/ride-stills.mjs <path-to-playwright> <site-address>` again after
+  changing the scene, a sign or the stops.
 - **Galaxy**: `components/galaxy.tsx` paints it once on a canvas from a fixed seed,
   and CSS turns the finished picture. It is this site's own drawing, not the code
   of the assistant.
@@ -156,6 +175,7 @@ and opacity only. No scroll-jacking library: scrolling is native.
 | Entrance | Page tops (`.enter`, `.enter-settle`, `.enter-fade`, `--d` delay) | CSS keyframes on load. No JS |
 | Reveal | Below the fold (`data-reveal`) | CSS scroll-driven (`animation-timeline: view()`), `translate` + opacity. Browsers without support just show content |
 | Hero scroll | Home | Name drifts up, portrait sinks, light dims (`animation-timeline: scroll()`) |
+| The ride | Home, below the hero | `RideStage`: the scroll position sets how far along the road the bike is, easing off at each sign. The words are normal page content over a sticky stage and fade as they come and go. Scrolling stays native. The loop stops off screen, and parked it draws every second frame |
 | Mouse depth | Home hero, desktop only | `HeroDepth`: one rAF loop, sleeps when settled, writes `transform` on `[data-depth]` layers |
 | Route change | Every navigation | View Transitions (`experimental.viewTransition`): page fades and rises; nav/tab bar stay anchored; project media morphs card to hero (`media-{slug}`) |
 | Photo stack | About | Cards move between slots with transform/opacity; auto-advance pauses on hover, focus, hidden tab |
@@ -166,7 +186,8 @@ and opacity only. No scroll-jacking library: scrolling is native.
 
 **Reduced motion**: every keyframe and scroll animation sits inside
 `prefers-reduced-motion: no-preference`; JS components return early; view
-transitions are zeroed. Content is never hidden without motion enabled.
+transitions are zeroed. Content is never hidden without motion enabled. The ride
+becomes one still picture per stop with the same words.
 
 ## 7. Components (`components/`)
 
@@ -180,14 +201,16 @@ transitions are zeroed. Content is never hidden without motion enabled.
 | `HeroDepth` | Pointer depth wrapper for the hero |
 | `PageHero` | Subpage header: big page name, lede, actions, optional metrics row, ambient light |
 | `Ambient` | Photo light, `fade="bottom"` for page tops, `"both"` for sections, `"top"` for the footer |
-| `QbankMoment` | Home. The full-width number, the words, and QBank's screen running off the right edge |
-| `AssistantScene` | The night with `Galaxy` and `AssistantChat`. `intro={false}` is the version at the end of the case study |
+| `Ride` | Home. The list of stops and their stills; server-rendered, so the words are there without JavaScript |
+| `RideStage` | Client. Loads three.js after the page has loaded, turns scroll into metres of road, lowers the resolution on slow devices, and falls back to the stills if WebGL fails |
+| `QbankMoment` | Projects. The full-width number, the words, and QBank's screen running off the right edge |
+| `AssistantScene` | Projects. The night with `Galaxy` and `AssistantChat`, at `#try-assistant` |
 | `AssistantChat` | Client. Three sample questions: one answered with sources, one with a lesson the member can't open, one off topic. A citation number highlights its lesson |
 | `Galaxy` | Client. Canvas painted once, decorative |
-| `PlannerScene` | The paper sheet with `CoverMaker`. `intro={false}` for the case study |
+| `PlannerScene` | Projects. The paper sheet with `CoverMaker`, at `#try-planner` |
 | `CoverMaker` | Client. Name field, four covers, open/close, drag to turn |
 | `ProjectTile` | A small project: picture, name, status, one line |
-| `ProjectMedia` | Tile / frame / hero variants; carries the view-transition name. `demo` in `lib/data/projects.ts` picks the scene for a case study |
+| `ProjectMedia` | Tile / frame / hero variants; carries the view-transition name. `demo` in `lib/data/projects.ts` adds a button from the case study to its demo |
 | `ShotGallery` | Case-study screenshots as `data-shot` buttons. Two shots keep the turned pair, and with an odd number the first one spans the width; shots with a `group` become a grid per group in a "Screens" section after the write-up |
 | `ShotViewer` | Client. Full-screen native `<dialog>` with every screenshot: scroll-snap swiping, arrows and ←/→, group jumps, and numbered note boxes in periwinkle (`notes` on each shot, boxes in % of the image). Renders nothing until opened |
 | `StatusLabel` | Dot + text; colour never carries meaning alone |
@@ -203,7 +226,7 @@ transitions are zeroed. Content is never hidden without motion enabled.
 - Home: cover with the name over the portrait's head, then the intro as a glass sheet with quick links and the CV button.
 - The About recommendations are a horizontal snap carousel; everything else stacks. The Experience timeline rail is hidden.
 - In the night scene the galaxy sits above the words instead of behind them, so the text stays readable.
-- On Home the role dates go under the title, in both languages, because the Spanish ones don't fit beside the company.
+- On the ride the horizon sits higher and the camera glances at each sign, so the sign, the title and the text never cover each other.
 - Bottom padding on the footer clears the tab bar.
 - The tab bar is at most 440px wide and centred, so the tall foldable and wide
   phones don't stretch it. On short screens (`max-height: 500px`, a phone held
@@ -256,8 +279,11 @@ body copy), plus:
 - Every route is static (SSG), in both languages. Keep it that way.
 - App JavaScript is small: client components are the nav, language toggle, tab
   bar, clock, hero depth, study map, photo stack, screenshot viewer, galaxy,
-  sample chat, cover maker and the 404. Don't add animation libraries; CSS does
-  the motion.
+  sample chat, cover maker, the ride's stage and the 404. Don't add animation
+  libraries; CSS does the motion.
+- three.js (about 150 KB compressed) is allowed for the ride and nothing else. It is
+  its own chunk and only Home requests it, after the page has loaded. Nothing in it
+  may delay the hero.
 - One preloaded image per page at most (the hero portrait on Home, the project
   media on a case study).
 - `backdrop-filter` only where §4 allows it.
@@ -266,7 +292,7 @@ body copy), plus:
 
 - Focus: 2px periwinkle outline, 3px offset. On paper it is ink, and the name field thickens its line instead.
 - Text passes 4.5:1 (3:1 from 24px) against the light behind it, measured on the rendered page.
-- Decorative layers (`Ramirez`, ambient light, hero portrait) are `aria-hidden`.
+- Decorative layers (`Ramirez`, ambient light, hero portrait, the ride's stage) are `aria-hidden`.
 - Touch targets ≥ 44px; tab bar items 52px.
 - External links open in a new tab with `↗`.
 - Public work history starts at Hostinger (Aug 2020). Do not list 5CA / Epic Games.

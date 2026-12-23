@@ -1,7 +1,7 @@
 import type { Text } from "@/lib/i18n";
 
 /**
- * The sample chat on Home and on the assistant's case study. Everything here
+ * The sample chat on the Projects page. Everything here
  * is written for this site: no real member questions, answers, lesson names or
  * times. Nothing is sent anywhere when someone picks a question.
  */
