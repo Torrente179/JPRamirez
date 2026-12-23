@@ -13,8 +13,9 @@ const copy = {
 
 /**
  * A case study's screenshots. Each one is a button with data-shot, which
- * ShotViewer picks up to open the full-screen walkthrough. Two shots keep the
- * pair of turned frames; a grouped set becomes a grid per group.
+ * ShotViewer picks up to open the full-screen walkthrough. An ungrouped set is
+ * shown in pairs of turned frames, and the first of an odd number takes the full
+ * width; a grouped set becomes a grid per group.
  * `offset` is the index of the first shot in the viewer's list.
  */
 export function ShotGallery({
@@ -30,6 +31,7 @@ export function ShotGallery({
   const grouped = shots.some((s) => s.group);
 
   if (!grouped) {
+    const lead = shots.length % 2;
     return (
       <div className="mt-6 grid gap-5 md:grid-cols-2 [perspective:1800px]">
         {shots.map((shot, i) => (
@@ -41,12 +43,17 @@ export function ShotGallery({
             data-reveal
             className={cn(
               "glass block cursor-zoom-in rounded-[26px] p-2.5 text-left transition-transform duration-700 ease-[var(--ease)] md:hover:[transform:rotateY(0deg)]",
-              i === 0
-                ? "md:[transform:rotateY(6deg)] md:origin-right"
-                : "md:[transform:rotateY(-6deg)] md:origin-left",
+              i < lead
+                ? "md:col-span-2"
+                : (i - lead) % 2 === 0
+                  ? "md:[transform:rotateY(6deg)] md:origin-right"
+                  : "md:[transform:rotateY(-6deg)] md:origin-left",
             )}
           >
-            <Thumb shot={shot} sizes="(min-width: 768px) 620px, 92vw" />
+            <Thumb
+              shot={shot}
+              sizes={i < lead ? "(min-width: 1280px) 1240px, 94vw" : "(min-width: 768px) 620px, 92vw"}
+            />
             <span className="block px-2 pt-3 pb-1 meta">{shot.caption}</span>
           </button>
         ))}
@@ -108,7 +115,7 @@ export function ShotGallery({
 function Thumb({ shot, sizes }: { shot: GalleryShot; sizes: string }) {
   return (
     <span
-      className="relative block overflow-hidden rounded-[16px] bg-[#0a0b10]"
+      className="relative block overflow-hidden rounded-[16px] bg-inset"
       style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
     >
       <Image

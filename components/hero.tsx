@@ -48,7 +48,7 @@ export function Hero({ lang }: { lang: Locale }) {
         className="hero h-[78svh] min-h-[560px] max-h-[760px] md:h-[100svh] md:max-h-[1100px] md:min-h-[760px]"
       >
         <div className="hero-scroll-light absolute inset-0 -z-10">
-          <Ambient src="/images/ambient/hero.webp" opacity={0.34} fade="bottom" className="enter-fade" />
+          <Ambient src="/images/ambient/hero.webp" opacity={1} fade="bottom" className="enter-fade" />
         </div>
 
         <div className="hero-scroll-name absolute inset-x-0 top-[84px] flex justify-center md:top-[12svh]">

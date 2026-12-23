@@ -36,7 +36,7 @@ export function StudyMap({ topics }: { topics: StudyTopic[] }) {
                     "flex size-12 flex-none items-center justify-center rounded-full border font-mono text-[13px] transition-[background-color,border-color,color,box-shadow] duration-500 md:size-14",
                     active
                       ? "border-brand bg-[rgba(165,184,255,0.2)] text-white shadow-[0_0_0_6px_rgba(165,184,255,0.08)]"
-                      : "border-white/18 bg-[#0d1018] text-muted-foreground group-hover:border-white/35",
+                      : "border-white/18 bg-inset text-muted-foreground group-hover:border-white/35",
                   )}
                 >
                   0{topic.id}

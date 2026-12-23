@@ -20,7 +20,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-clip pt-32 pb-14 md:pt-44 md:pb-20">
       <div className="absolute inset-0 -z-10">
-        <Ambient src={ambient} opacity={0.55} fade="bottom" className="enter-fade" />
+        <Ambient src={ambient} opacity={0.7} fade="bottom" className="enter-fade" />
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-10 gap-y-6 px-5 sm:px-8">
         {/* Spanish titles run longer: "Experiencia" needs a size step on a 320px phone */}

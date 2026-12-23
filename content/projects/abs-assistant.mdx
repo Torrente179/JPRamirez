@@ -1,0 +1,35 @@
+---
+title: ABS Assistant
+---
+
+Adam Block Studios teaches astrophotographers how to process their images in PixInsight. The course library has more than 1,000 lesson videos, over 300 hours of them, and the answer to a member's question is usually in there somewhere. I'm building the assistant that finds it, at MemberDev.
+
+## What it does
+
+- Members ask in their own words and get a short answer written from the lessons
+- Each part of the answer has a number, and the number points to the lesson it came from
+- A lesson card opens the video at the moment that was used, not at the beginning
+- A lesson outside the member's courses is shown as locked, so they know it exists but can't play it
+- If the lessons don't cover something, it says so. If the question has nothing to do with the courses, it says that too
+- It works as a full page and as a small panel on top of a lesson, and it has its own layout for phones
+
+## How it finds an answer
+
+The lessons are transcribed and split into short passages, each one tied to its video and its time. When a question comes in, the assistant searches those passages by meaning and by exact words, because course vocabulary is full of tool names that a search by meaning can miss. The best passages are ranked again, and only those are used to write the answer.
+
+New lessons are picked up by a job that runs on its own. It skips anything it has already processed.
+
+## Keeping it safe
+
+- The course is what members pay for, so the assistant checks what each person can open before it offers a lesson
+- Members are signed in to the site before they can ask anything, and the browser never talks to the AI directly
+- The teacher can add guidance of their own, and the assistant follows it when it answers
+- Every change to the search or the answers is run against a fixed set of questions, and it only stays if the results hold up
+
+## The look
+
+It has its own design, separate from the rest of the site. The background is a spiral galaxy that turns slowly and moves aside when the conversation starts, which seemed right for people who spend their nights photographing the real ones.
+
+## Status
+
+It's in private beta on a test site, where the teacher is trying it before members do. The screenshots show the real interface with a question, an answer and lessons I made up, so nothing from the paid course appears here.

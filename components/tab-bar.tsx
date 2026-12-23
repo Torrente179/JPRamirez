@@ -30,7 +30,7 @@ export function TabBar({ lang }: { lang: Locale }) {
           so the blur would only see the empty nav behind it. */}
       <div
         style={{ viewTransitionName: "site-tabs" }}
-        className="glass-blur grid grid-cols-5 gap-0.5 rounded-[26px] [@media(max-height:500px)]:rounded-[22px] [@media(max-height:500px)]:p-1 border border-white/16 bg-[rgba(14,17,26,0.88)] p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
+        className="glass-blur grid grid-cols-5 gap-0.5 rounded-[26px] [@media(max-height:500px)]:rounded-[22px] [@media(max-height:500px)]:p-1 border border-white/16 bg-[rgba(20,17,15,0.88)] p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
       >
         {tabs.map((tab) => {
           const active =

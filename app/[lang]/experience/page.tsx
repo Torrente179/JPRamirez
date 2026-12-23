@@ -50,14 +50,14 @@ export default async function ExperiencePage({ params }: PageProps<"/[lang]/expe
         lede={t.lede}
         ambient="/images/ambient/motorcycle.webp"
         below={
-          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/16 pt-8 md:grid-cols-4">
             {metrics.map((m) => (
               <div
                 key={m.label}
-                className="glass glass-blur flex flex-col-reverse justify-end rounded-[22px] px-5 py-5 md:px-6"
+                className="flex flex-col-reverse justify-end"
               >
-                <dt className="mt-2 meta">{m.label}</dt>
-                <dd className="nums text-[clamp(1.9rem,3vw,2.5rem)] leading-none font-medium tracking-[-0.035em]">
+                <dt className="mt-2.5 text-[15px] text-muted-foreground">{m.label}</dt>
+                <dd className="nums text-[clamp(2.4rem,4.4vw,4rem)] leading-none font-medium tracking-[-0.05em]">
                   {m.value}
                 </dd>
               </div>
@@ -73,7 +73,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[lang]/expe
       <section aria-label={t.roles} className="mx-auto max-w-7xl px-4 pb-28 sm:px-8 md:pb-40">
         <div className="relative">
         <span aria-hidden className="absolute top-8 bottom-8 left-[7px] hidden w-px bg-white/14 md:block" />
-        <ol className="flex flex-col gap-4 md:gap-7 md:pl-10">
+        <ol className="flex flex-col gap-4 md:gap-10 md:pl-10">
           {roles.map((role) => (
             <li key={role.slug} id={role.slug} className="relative scroll-mt-28" data-reveal>
               <span
@@ -87,8 +87,10 @@ export default async function ExperiencePage({ params }: PageProps<"/[lang]/expe
               />
               <article
                 className={cn(
-                  "flex flex-wrap gap-x-14 gap-y-5 rounded-[26px] p-5 md:rounded-[28px] md:p-9",
-                  role.current ? "glass-2" : "glass",
+                  "flex flex-wrap gap-x-14 gap-y-5",
+                  role.current
+                    ? "glass-2 rounded-[26px] p-5 md:rounded-[28px] md:p-9"
+                    : "border-t border-white/14 pt-9 max-md:mt-6 md:px-9 md:pt-10",
                 )}
               >
                 <div className="min-w-0 flex-[0_1_240px]">
@@ -103,7 +105,7 @@ export default async function ExperiencePage({ params }: PageProps<"/[lang]/expe
                   )}
                 </div>
                 <div className="min-w-0 flex-[1_1_520px]">
-                  <h2 className="text-[clamp(2rem,3vw,2.75rem)] leading-none font-medium tracking-[-0.04em]">
+                  <h2 className="text-[clamp(2.2rem,3.8vw,3.5rem)] leading-none font-medium tracking-[-0.04em]">
                     {role.company}
                   </h2>
                   <p className="mt-2 font-medium text-muted-foreground">{role.title}</p>

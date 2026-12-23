@@ -160,7 +160,7 @@ export function ShotViewer({
                       maxWidth: `calc((100dvh - var(--viewer-chrome)) * ${(s.width / s.height).toFixed(4)})`,
                     }}
                   >
-                    <div className="absolute inset-0 overflow-hidden rounded-[16px] bg-[#0a0b10] ring-1 ring-white/10">
+                    <div className="absolute inset-0 overflow-hidden rounded-[16px] bg-inset ring-1 ring-white/10">
                       <Image
                         src={s.src}
                         alt={s.alt}

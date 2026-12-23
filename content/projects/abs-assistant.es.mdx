@@ -1,0 +1,35 @@
+---
+title: ABS Assistant
+---
+
+Adam Block Studios enseña a astrofotógrafos a procesar sus imágenes en PixInsight. La biblioteca del curso tiene más de 1000 videos, que suman más de 300 horas, y la respuesta a la pregunta de un miembro casi siempre está ahí, en alguna parte. En MemberDev estoy desarrollando el asistente que la encuentra.
+
+## Qué hace
+
+- Los miembros preguntan con sus propias palabras y reciben una respuesta corta, escrita a partir de las lecciones
+- Cada parte de la respuesta lleva un número, y ese número señala la lección de donde salió
+- La tarjeta de una lección abre el video en el momento que se usó, no desde el comienzo
+- Una lección que no está en los cursos del miembro aparece bloqueada, así sabe que existe pero no puede verla
+- Si las lecciones no cubren algo, lo dice. Si la pregunta no tiene nada que ver con los cursos, también lo dice
+- Funciona como página completa y como un panel pequeño sobre una lección, y tiene su propio diseño para el celular
+
+## Cómo encuentra una respuesta
+
+Las lecciones se transcriben y se dividen en fragmentos cortos, cada uno ligado a su video y a su minuto. Cuando llega una pregunta, el asistente busca en esos fragmentos por significado y por palabras exactas, porque el vocabulario del curso está lleno de nombres de herramientas que una búsqueda por significado puede pasar por alto. Los mejores fragmentos se vuelven a ordenar, y solo con esos se escribe la respuesta.
+
+Un proceso automático incorpora las lecciones nuevas y se salta todo lo que ya procesó.
+
+## Cómo se mantiene seguro
+
+- El curso es lo que pagan los miembros, así que el asistente revisa qué puede abrir cada persona antes de ofrecerle una lección
+- Los miembros tienen que iniciar sesión en el sitio antes de preguntar, y el navegador nunca habla directamente con la IA
+- El profesor puede agregar sus propias indicaciones, y el asistente las sigue al responder
+- Cada cambio en la búsqueda o en las respuestas se prueba con un grupo fijo de preguntas, y solo se queda si los resultados se mantienen
+
+## El diseño
+
+Tiene su propio diseño, distinto al del resto del sitio. El fondo es una galaxia espiral que gira despacio y se hace a un lado cuando empieza la conversación, que me pareció lo indicado para personas que pasan las noches fotografiando las de verdad.
+
+## Estado
+
+Está en beta privada en un sitio de pruebas, donde el profesor lo está probando antes que los miembros. Las capturas muestran la interfaz real, que está en inglés, con una pregunta, una respuesta y unas lecciones que inventé, así que aquí no aparece nada del curso de pago.
