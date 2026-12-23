@@ -53,23 +53,6 @@ export default async function NowPage({ params }: PageProps<"/[lang]/now">) {
         <div data-reveal>
           <StudyMap topics={studyTopics} />
         </div>
-        <ul className="mt-4 hidden gap-3 md:grid md:grid-cols-2 lg:grid-cols-3">
-          {studyTopics.map((topic) => (
-            <li
-              key={topic.id}
-              data-reveal
-              className="glass flex gap-4 rounded-[20px] px-5 py-5 md:px-6"
-            >
-              <span className="meta pt-0.5">0{topic.id}</span>
-              <span>
-                <span className="block font-medium">{topic.title}</span>
-                <span className="mt-1 block text-sm leading-[1.6] text-subtle">
-                  {topic.summary}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 pt-28 pb-28 sm:px-8 md:pt-40 md:pb-40">
@@ -82,21 +65,20 @@ export default async function NowPage({ params }: PageProps<"/[lang]/now">) {
             </Link>
           }
         />
-        <ul data-reveal className="glass overflow-hidden rounded-[26px]">
+        <ul data-reveal className="border-y border-white/14">
           {projects.map((project, i) => (
             <li key={project.slug} className={cn(i > 0 && "border-t border-white/10")}>
               <Link
                 href={localePath(lang, `/projects/${project.slug}`)}
-                className="group flex flex-wrap items-center gap-x-7 gap-y-1.5 px-6 py-5 transition-colors duration-300 hover:bg-white/[0.04] md:px-8 md:py-6"
+                className="group flex flex-wrap items-center gap-x-7 gap-y-1.5 py-6 md:py-7"
               >
-                <span className="meta w-7">0{i + 1}</span>
-                <span className="flex-[1_1_220px] text-xl font-medium tracking-[-0.02em] transition-colors duration-300 group-hover:text-brand">
+                <span className="flex-[1_1_260px] text-[clamp(1.5rem,2.3vw,2.1rem)] leading-[1.15] font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-brand">
                   {project.name}
                 </span>
-                <span className="flex-[2_1_300px] text-[15px] text-muted-foreground max-md:pl-14">
+                <span className="flex-[2_1_300px] text-base text-muted-foreground">
                   {project.tagline}
                 </span>
-                <StatusLabel status={project.status} lang={lang} className="w-32 max-md:pl-14" />
+                <StatusLabel status={project.status} lang={lang} className="w-36" />
                 <span aria-hidden className="arrow text-brand max-md:hidden">
                   →
                 </span>

@@ -6,20 +6,32 @@ same commit.
 
 ## 1. Concept
 
-**Depth.** One dark field. Light comes from JP's own photographs, blurred, and
-content sits on glass layers at different distances. A few elements are turned
-slightly in 3D so the page reads as layered space rather than flat cards.
+**Depth.** One warm dark field. Light comes from JP's own photographs, blurred,
+and the colour of the evening in the hero photo carries down the whole site: every
+page ends in it. A few elements are turned slightly in 3D so the page reads as
+layered space rather than flat cards. Text sits straight on the page wherever it
+can; a card has to earn its border (see Surfaces).
+
+Home is a hero and three scenes, each with its own light and one thing to do:
+
+1. **Dusk.** QBank's 163,000 answered questions as big as the screen is wide, with
+   the app running off the right edge.
+2. **Night.** ABS Assistant under a slowly turning galaxy, with a sample chat.
+3. **Paper.** Efe1:6 on a cream sheet, the one light surface on the site, with a
+   planner cover that takes the visitor's name.
+
+After them come the smaller apps, experience and contact, all quiet.
 
 Each page gets one memorable moment; everything else stays quiet:
 
 | Page | The moment |
 |---|---|
-| Home | Giant "Ramirez" behind the cut-out portrait; glass intro card floating over it; mouse depth on desktop |
-| Projects | Alternating rows; each screenshot sits in a glass frame turned toward the text |
-| Case study | The project picture morphs from the card into a tilted hero (view transition). Clicking it opens the screenshot viewer |
-| Experience | Timeline of glass role cards; MemberDev's 31 sites in a native disclosure |
+| Home | Giant "Ramirez" behind the cut-out portrait; glass intro card floating over it; mouse depth on desktop. Then the three scenes above |
+| Projects | Alternating rows for the three featured projects; each screenshot sits in a glass frame turned toward the text |
+| Case study | The project picture morphs from the list into a tilted hero (view transition). Clicking it opens the screenshot viewer. ABS Assistant and Efe1:6 end with their demo from Home |
+| Experience | Timeline where only the current role is a card; MemberDev's 31 sites in a native disclosure |
 | Now | Seven-stop study map; equal stops, no progress state |
-| Stack | Group panels; the three "How I use AI" cards fan out in 3D |
+| Stack | Tools as plain grouped lists; the three "How I use AI" cards fan out in 3D |
 | About | JP's letter beside a stack of photos that shuffles forward |
 
 ## 2. Typography
@@ -31,6 +43,11 @@ Each page gets one memorable moment; everything else stays quiet:
 
 - Numbers use `.nums` (tabular).
 - No italic accent words, no rotating headline. The home line is a plain sentence.
+- One number per page may go past the type scale: `.moment-figure` on Home is
+  `26.4vw`, the full width of the screen. On a phone and tablet the screenshot
+  sits under it, on desktop it overlaps the last zeros but never the comma.
+- The cover maker loads three more faces (Kalnia, Fraunces, Ibarra Real Nova)
+  because the covers use them. They are not preloaded and appear nowhere else.
 
 ## 3. Color
 
@@ -38,23 +55,37 @@ Single dark theme. Tokens live in `:root` in `app/globals.css`.
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#05070c` | Page field |
-| `--fg` | `#e8ecf4` | Primary text |
-| `--fg-2` | `#c3c9d6` | Secondary text (`text-muted-foreground`) |
-| `--fg-3` | `#aab3c5` | Labels, meta (`text-subtle`) |
-| `--brand` | `#a5b8ff` | Primary buttons, active dots, one accent per view. **The only decorative color** |
+| `--bg` | `#0a0807` | Page field, a near-black with a little warmth in it |
+| `--fg` | `#f3eee6` | Primary text |
+| `--fg-2` | `#d1cabf` | Secondary text (`text-muted-foreground`) |
+| `--fg-3` | `#b5ada1` | Labels, meta (`text-subtle`) |
+| `--brand` | `#a5b8ff` | Primary buttons, active dots, one accent per view. **The only decorative color**, and the only cool one, so it stands out |
 | `--ok` | `#34d399` | Status semantics only: Production, Present |
+| `--inset-bg` | `#12100e` | Behind pictures while they load |
+| `--night` | `#03040a` | The assistant's sky only |
+| `--paper` / `--ink` / `--ink-2` | `#f3ecdf` / `#1d1813` / `#5b5145` | Efe1:6's sheet only: surface, text, secondary text |
 | `--glass` / `--glass-2` | white at 5.5% / 8.5% | Glass fills |
 | `--glass-line` / `--glass-line-2` | white at 13% / 20% | Glass borders |
-| `--line` | white at 10% | Hairlines inside glass |
+| `--line` | white at 10% | Hairlines |
 
 Rules: don't add colors. Light comes from photographs (see Imagery), never from
-CSS gradients. The only gradients are the mask fades on ambient light.
+CSS gradients. The gradients that exist are the mask fades on ambient light, the
+fades in and out of the night, and the gold foil and shading on the planner,
+which is drawn as an object. Gold is not a site color.
+
+Night and paper each belong to one project. Don't reuse them for another section:
+they work because they appear once.
 
 ## 4. Surfaces & layout
 
 - Container: `max-w-7xl` (1280px), `px-4 sm:px-8`.
-- `.glass`: translucent fill + border + inner top highlight. Use for most cards.
+- **Lists are lines, not cards.** Roles, client work, tools, features, education
+  and the Now list are rows with a hairline between them. Small projects are
+  `.tile`: a picture with the words under it. Use a card only for something you
+  can operate (the chat, the study map), a set of facts beside the text (At a
+  glance), the current role, a quote, or the three AI cards. Never put a card in a
+  card.
+- `.glass`: translucent fill + border + inner top highlight, for the cards above.
 - `.glass-2`: stronger fill + deep shadow. Use for the one card that should feel closest (hero intro, current role, case study frame).
 - `.glass-blur`: real `backdrop-filter`. **Only** on chrome (nav, app bar, tab bar) and the home hero cards. Never on lists or repeated cards: it is the most expensive thing on the page.
 - Chrome glass must stay readable without the blur: nav, app bar and tab bar fills
@@ -62,6 +93,8 @@ CSS gradients. The only gradients are the mask fades on ambient light.
   goes on the glass element itself, never on a wrapper: a named element is a
   backdrop root, and a blur inside it has nothing behind it to blur.
 - Radii: 16–20px inner media, 22–28px cards, 30–32px large panels, pills `999px`.
+  The paper sheet goes up to 56px.
+- All text on Home starts on the same left edge as `max-w-7xl`, also inside wider grids.
 - 3D turns are static `rotateY`/`rotateX` of 6–14°, always on a direct child of a `perspective` parent (or with `perspective()` inside the transform). Straighten on hover.
 - Section rhythm: `pt-24`–`pt-40` between sections; generous is correct.
 
@@ -76,18 +109,34 @@ CSS gradients. The only gradients are the mask fades on ambient light.
   (no pale fringe), fades the frame-cut left arm and the bottom, and saves WebP
   with alpha. Re-run all three if the photo changes, then update
   `site.heroCutout` with the new size.
-- **Ambient light**: `public/images/ambient/*.webp`, ~40px images pre-blurred by
-  the same script. `<Ambient>` scales them up with `background-size: cover`;
-  bilinear upscaling does the blur for free. Never use CSS `filter: blur()` on
-  large images.
+- **Ambient light**: `public/images/ambient/*.webp`, ~40px images pre-blurred and
+  graded by `scripts/ambient.py` (`hero.webp` comes from `process-images.py` and
+  is left alone). The script caps their brightness (`MAX_LUMINANCE`), so a page
+  title or a lede on top of one always passes 4.5:1. `<Ambient>` scales them up
+  with `background-size: cover`; bilinear upscaling does the blur for free. Never
+  use CSS `filter: blur()` on large images. A light fills its section edge to edge
+  and has faded out before the section ends, so there is never a seam.
+  The home hero runs at full strength; page tops at 0.7, case studies at 0.6.
+- **Galaxy**: `components/galaxy.tsx` paints it once on a canvas from a fixed seed,
+  and CSS turns the finished picture. It is this site's own drawing, not the code
+  of the assistant.
 - Project media: real screenshots from the project repos in
-  `public/images/projects/`. Budget & Expense has no screenshot yet (icon plus
-  callouts). QBank's member screens come from the plugin's browser fixture with
+  `public/images/projects/`, never from a real account. `scripts/project-screens.py`
+  turns raw captures into the web sizes. Budget & Expense and ABS Assistant run
+  on sample data, Efe1:6 on a demo name; the write-up of each says so. QBank's member screens come from the plugin's browser fixture with
   sample questions in place of the test data, never from member accounts. Its
   admin screens are from the live admin, with every student detail blurred into
   the image before it is saved (never a CSS blur, which would ship the data).
   Walkthrough notes live in `lib/data/qbank-shots.ts`. To add one,
   change `media` in `lib/data/projects.ts`.
+- **ABS Assistant is a client's product that isn't public yet.** Its page says what
+  it does and never how to reach it: no vendor, model, address, cost, score or
+  version, nothing from the paid course, and no words from the client. The sample
+  chat is written by hand in `lib/data/assistant-demo.ts`, is labelled as a sample,
+  and calls nothing.
+- The cover maker's covers are renders from Efe1:6's own templates
+  (`public/images/projects/efe16-covers/`). The name is live text on top of them
+  and never leaves the browser.
 - About: six personal photos in `public/images/about/`.
 - `site.portrait` (the full seafront photo) is the Person schema image.
 - Link preview: `public/og/en.jpg` and `public/og/es.jpg` (1200x630, set in
@@ -110,7 +159,10 @@ and opacity only. No scroll-jacking library: scrolling is native.
 | Mouse depth | Home hero, desktop only | `HeroDepth`: one rAF loop, sleeps when settled, writes `transform` on `[data-depth]` layers |
 | Route change | Every navigation | View Transitions (`experimental.viewTransition`): page fades and rises; nav/tab bar stay anchored; project media morphs card to hero (`media-{slug}`) |
 | Photo stack | About | Cards move between slots with transform/opacity; auto-advance pauses on hover, focus, hidden tab |
-| Hover | Cards, buttons | Border/background lift, arrow nudges 3px, panels straighten |
+| Galaxy | ABS Assistant scene | One full turn takes minutes (`turn`). Transform only; the canvas is never repainted |
+| Sample chat | ABS Assistant scene | Picking a question shows three dots, then the answer word by word. CSS delays, no timers |
+| Planner | Efe1:6 scene | CSS 3D. Opens and closes with a button, turns with a drag and swings back when let go |
+| Hover | Tiles, frames, buttons | Border/background lift, arrow nudges 3px, frames straighten |
 
 **Reduced motion**: every keyframe and scroll animation sits inside
 `prefers-reduced-motion: no-preference`; JS components return early; view
@@ -122,14 +174,21 @@ transitions are zeroed. Content is never hidden without motion enabled.
 |---|---|
 | `Nav` | Desktop: centred glass pill, fixed, with the language toggle before Contact. Phone: app bar with logo, language toggle and Málaga clock |
 | `LangToggle` | EN \| ES segmented pill (Geist Mono 12px, white/14 thumb). Two links to the same page in each language; the thumb slides on tap, the click writes the `lang` cookie, links aren't prefetched, and scroll position is kept |
-| `TabBar` | Phone only. Floating glass bar, 5 tabs (Home, Projects, Work, Now, About). Stack is reached from Home and the footer |
-| `Footer` | Glass contact panel + link row |
+| `TabBar` | Phone only. Floating glass bar, 5 tabs (Home, Projects, Work, Now, About). Stack is reached from the footer |
+| `Footer` | Contact on every page: the email address set large in the dusk light, then the link row. No card |
 | `Hero` | Home only. Name behind cut-out, intro card (sheet on phone), info card (desktop) |
 | `HeroDepth` | Pointer depth wrapper for the hero |
 | `PageHero` | Subpage header: big page name, lede, actions, optional metrics row, ambient light |
-| `Ambient` | Photo light, `fade="bottom"` for page tops, `"both"` for sections |
-| `ProjectMedia` | Card / frame / hero variants; carries the view-transition name |
-| `ShotGallery` | Case-study screenshots as `data-shot` buttons. Two shots keep the turned pair; shots with a `group` become a grid per group in a "Screens" section after the write-up |
+| `Ambient` | Photo light, `fade="bottom"` for page tops, `"both"` for sections, `"top"` for the footer |
+| `QbankMoment` | Home. The full-width number, the words, and QBank's screen running off the right edge |
+| `AssistantScene` | The night with `Galaxy` and `AssistantChat`. `intro={false}` is the version at the end of the case study |
+| `AssistantChat` | Client. Three sample questions: one answered with sources, one with a lesson the member can't open, one off topic. A citation number highlights its lesson |
+| `Galaxy` | Client. Canvas painted once, decorative |
+| `PlannerScene` | The paper sheet with `CoverMaker`. `intro={false}` for the case study |
+| `CoverMaker` | Client. Name field, four covers, open/close, drag to turn |
+| `ProjectTile` | A small project: picture, name, status, one line |
+| `ProjectMedia` | Tile / frame / hero variants; carries the view-transition name. `demo` in `lib/data/projects.ts` picks the scene for a case study |
+| `ShotGallery` | Case-study screenshots as `data-shot` buttons. Two shots keep the turned pair, and with an odd number the first one spans the width; shots with a `group` become a grid per group in a "Screens" section after the write-up |
 | `ShotViewer` | Client. Full-screen native `<dialog>` with every screenshot: scroll-snap swiping, arrows and ←/→, group jumps, and numbered note boxes in periwinkle (`notes` on each shot, boxes in % of the image). Renders nothing until opened |
 | `StatusLabel` | Dot + text; colour never carries meaning alone |
 | `SiteList` | Native `<details>` of maintained sites |
@@ -142,7 +201,9 @@ transitions are zeroed. Content is never hidden without motion enabled.
 
 - App bar on top, floating tab bar at the bottom (`md:hidden`).
 - Home: cover with the name over the portrait's head, then the intro as a glass sheet with quick links and the CV button.
-- Horizontal snap carousels for status and projects; plain lists where 3D stacks would crowd (Home experience, Experience timeline rail hidden).
+- The About recommendations are a horizontal snap carousel; everything else stacks. The Experience timeline rail is hidden.
+- In the night scene the galaxy sits above the words instead of behind them, so the text stays readable.
+- On Home the role dates go under the title, in both languages, because the Spanish ones don't fit beside the company.
 - Bottom padding on the footer clears the tab bar.
 - The tab bar is at most 440px wide and centred, so the tall foldable and wide
   phones don't stretch it. On short screens (`max-height: 500px`, a phone held
@@ -194,15 +255,17 @@ body copy), plus:
 
 - Every route is static (SSG), in both languages. Keep it that way.
 - App JavaScript is small: client components are the nav, language toggle, tab
-  bar, clock, hero depth, study map, photo stack, screenshot viewer and the 404. Don't add animation libraries; CSS does the
-  motion.
+  bar, clock, hero depth, study map, photo stack, screenshot viewer, galaxy,
+  sample chat, cover maker and the 404. Don't add animation libraries; CSS does
+  the motion.
 - One preloaded image per page at most (the hero portrait on Home, the project
   media on a case study).
 - `backdrop-filter` only where §4 allows it.
 
 ## 11. Accessibility
 
-- Focus: 2px periwinkle outline, 3px offset.
+- Focus: 2px periwinkle outline, 3px offset. On paper it is ink, and the name field thickens its line instead.
+- Text passes 4.5:1 (3:1 from 24px) against the light behind it, measured on the rendered page.
 - Decorative layers (`Ramirez`, ambient light, hero portrait) are `aria-hidden`.
 - Touch targets ≥ 44px; tab bar items 52px.
 - External links open in a new tab with `↗`.

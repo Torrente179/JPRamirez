@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
 import { Ambient } from "@/components/ambient";
+import { AssistantScene } from "@/components/assistant-scene";
+import { PlannerScene } from "@/components/planner-scene";
 import { ProjectMedia } from "@/components/project-media";
 import { ShotGallery } from "@/components/shot-gallery";
 import { ShotViewer } from "@/components/shot-viewer";
@@ -60,15 +62,14 @@ const mdx = {
     <p className="mt-4 text-[17px] leading-[1.8] text-muted-foreground" {...props} />
   ),
   ul: (props: ComponentProps<"ul">) => (
-    <ul className="mt-5 flex flex-col gap-2.5" {...props} />
+    <ul className="mt-6 flex flex-col border-b border-white/12" {...props} />
   ),
   li: ({ children, ...props }: ComponentProps<"li">) => (
     <li
-      className="glass flex gap-3.5 rounded-[18px] px-5 py-4 text-base leading-[1.7] text-muted-foreground"
+      className="border-t border-white/12 py-4 text-[17px] leading-[1.7] text-muted-foreground"
       {...props}
     >
-      <span aria-hidden className="dot mt-[10px] bg-brand" />
-      <span>{children}</span>
+      {children}
     </li>
   ),
   strong: (props: ComponentProps<"strong">) => (
@@ -102,32 +103,30 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   // The viewer's list: the gallery, led by the hero picture when it isn't one of them.
   const media = project.media;
   const gallery = project.gallery ?? [];
-  const heroAt = media.kind === "image" ? gallery.findIndex((s) => s.src === media.src) : -1;
+  const heroAt = gallery.findIndex((s) => s.src === media.src);
   const leadShot: GalleryShot[] =
-    media.kind === "image" && heroAt === -1 && gallery.length
+    heroAt === -1 && gallery.length
       ? [{ ...media, caption: media.caption ?? project.name }]
       : [];
   const slides = [...leadShot, ...gallery];
-  const heroShot = !slides.length || media.kind !== "image" ? null : heroAt === -1 ? 0 : heroAt;
+  const heroShot = !slides.length ? null : heroAt === -1 ? 0 : heroAt;
   // a large grouped set gets its own section after the write-up
   const grouped = gallery.some((s) => s.group);
 
   return (
     <>
       <section className="relative isolate overflow-clip pt-32 md:pt-40">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[900px]">
-          <Ambient src={project.ambient} opacity={0.5} fade="bottom" className="enter-fade" />
+        <div className="absolute inset-0 -z-10 max-h-[900px]">
+          <Ambient src={project.ambient} opacity={0.6} fade="bottom" className="enter-fade" />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <p className="enter flex items-center gap-2.5 meta">
+          <p className="enter meta">
             <Link
               href={localePath(lang, "/projects")}
-              className="transition-colors duration-300 hover:text-foreground"
+              className="-my-3 inline-block py-3 transition-colors duration-300 hover:text-foreground"
             >
-              {t.projects}
+              <span aria-hidden>←</span> {t.projects}
             </Link>
-            <span aria-hidden>/</span>
-            <span>0{index + 1}</span>
           </p>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div className="min-w-0">
@@ -171,7 +170,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                   className="group relative block w-full cursor-zoom-in rounded-[20px] text-left"
                 >
                   <ProjectMedia project={project} variant="hero" preload />
-                  <span className="chip pointer-events-none absolute right-3 bottom-3 min-h-9 bg-[rgba(5,7,12,0.82)] px-3.5 text-foreground transition-colors duration-300 group-hover:border-brand/60 md:right-5 md:bottom-5">
+                  <span className="chip pointer-events-none absolute right-3 bottom-3 min-h-9 bg-[rgba(10,8,7,0.82)] px-3.5 text-foreground transition-colors duration-300 group-hover:border-brand/60 md:right-5 md:bottom-5">
                     {fill(t.seeAll, { n: slides.length })}
                   </span>
                 </button>
@@ -198,7 +197,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 key={row.label}
                 className="flex justify-between gap-4 border-t border-white/10 py-3.5"
               >
-                <dt className="text-sm text-subtle">{row.label}</dt>
+                <dt className="shrink-0 text-sm text-subtle">{row.label}</dt>
                 <dd className="text-right text-sm">{row.value}</dd>
               </div>
             ))}
@@ -220,7 +219,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
       {grouped && (
         <section aria-labelledby="screens" className="mx-auto max-w-7xl px-4 pt-24 sm:px-8 md:pt-32">
-          <h2 id="screens" className="text-[clamp(2.25rem,5vw,3.5rem)] font-medium tracking-[-0.045em]">
+          <h2 id="screens" className="scroll-mt-28 text-[clamp(2.25rem,5vw,3.5rem)] font-medium tracking-[-0.045em]">
             {t.screens}
           </h2>
           <p className="mt-3 max-w-[560px] text-[17px] leading-[1.7] text-muted-foreground">
@@ -230,17 +229,24 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </section>
       )}
 
+      {project.demo && (
+        <div className="pt-24 md:pt-32">
+          {project.demo === "assistant" && <AssistantScene lang={lang} intro={false} />}
+          {project.demo === "planner" && <PlannerScene lang={lang} intro={false} />}
+        </div>
+      )}
+
       <nav
         aria-label={t.more}
-        className="mx-auto grid max-w-7xl gap-4 px-4 pt-32 pb-28 sm:px-8 md:grid-cols-2 md:pb-36"
+        className="mx-auto grid max-w-7xl gap-x-16 px-4 pt-28 pb-20 sm:px-8 md:grid-cols-2 md:pt-36 md:pb-28"
       >
         <Link
           href={localePath(lang, `/projects/${prev.slug}`)}
           data-reveal
-          className="glass lift group flex flex-col gap-2.5 rounded-[26px] p-7"
+          className="group flex flex-col gap-2.5 border-t border-white/16 py-8"
         >
-          <span className="meta">← {t.previous} · 0{projects.indexOf(prev) + 1}</span>
-          <span className="text-3xl font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-brand">
+          <span className="meta">← {t.previous}</span>
+          <span className="text-[clamp(2rem,3.4vw,3rem)] leading-[1.05] font-medium tracking-[-0.04em] transition-colors duration-300 group-hover:text-brand">
             {prev.name}
           </span>
           <span className="text-[15px] text-muted-foreground">{prev.tagline}.</span>
@@ -248,10 +254,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <Link
           href={localePath(lang, `/projects/${next.slug}`)}
           data-reveal
-          className="glass lift group flex flex-col items-end gap-2.5 rounded-[26px] p-7 text-right"
+          className="group flex flex-col gap-2.5 border-t border-white/16 py-8 md:items-end md:text-right"
         >
-          <span className="meta">{t.next} · 0{projects.indexOf(next) + 1} →</span>
-          <span className="text-3xl font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-brand">
+          <span className="meta">{t.next} →</span>
+          <span className="text-[clamp(2rem,3.4vw,3rem)] leading-[1.05] font-medium tracking-[-0.04em] transition-colors duration-300 group-hover:text-brand">
             {next.name}
           </span>
           <span className="text-[15px] text-muted-foreground">{next.tagline}.</span>

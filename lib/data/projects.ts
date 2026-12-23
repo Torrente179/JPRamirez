@@ -20,23 +20,14 @@ export type ShotNote<S = string> = {
   text: S;
 };
 
-export type ProjectMedia<S = string> =
-  | {
-      kind: "image";
-      src: string;
-      alt: S;
-      width: number;
-      height: number;
-      /** title in the screenshot viewer, when the image isn't also in the gallery */
-      caption?: S;
-    }
-  | {
-      kind: "icon";
-      src: string;
-      alt: S;
-      /** short facts floated around the icon on the case study */
-      callouts: { label: S; value: S }[];
-    };
+export type ProjectMedia<S = string> = {
+  src: string;
+  alt: S;
+  width: number;
+  height: number;
+  /** title in the screenshot viewer, when the image isn't also in the gallery */
+  caption?: S;
+};
 
 export type GalleryShot<S = string> = {
   src: string;
@@ -60,7 +51,10 @@ export type Project<S = string> = {
   link?: string;
   /** button text for the live link; defaults to the host */
   linkLabel?: S;
+  /** featured projects get a large row on the Projects page; the rest share a grid */
   featured: boolean;
+  /** something to try, shown on Home and after the write-up */
+  demo?: "assistant" | "planner";
   media: ProjectMedia<S>;
   gallery?: GalleryShot<S>[];
   /** tiny pre-blurred image used as the page's light */
@@ -86,7 +80,6 @@ export const projects: Project<Text>[] = [
     linkLabel: { en: "OMR's QBank page", es: "QBank en el sitio de OMR" },
     featured: true,
     media: {
-      kind: "image",
       src: "/images/projects/qbank-create.jpg",
       alt: {
         en: "QBank Create test screen with ready-made sets, a question count, your own mix by topic, and a summary of the test",
@@ -124,6 +117,161 @@ export const projects: Project<Text>[] = [
     ],
   },
   {
+    slug: "abs-assistant",
+    name: "ABS Assistant",
+    tagline: {
+      en: "The AI chat I'm building for Adam Block Studios",
+      es: "El chat de IA que estoy desarrollando para Adam Block Studios",
+    },
+    summary: {
+      en: "Adam Block Studios teaches people to process photos of the night sky. Members ask the assistant a question and it answers from the lessons, with a link to the moment in the video where the answer comes from.",
+      es: "Adam Block Studios enseña a procesar fotos del cielo nocturno. Los miembros le hacen una pregunta al asistente y este responde con lo que dicen las lecciones, con un enlace al momento del video de donde sale la respuesta.",
+    },
+    stack: ["WordPress", "PHP", "JavaScript", "Python", "Postgres"],
+    status: "Private beta",
+    featured: true,
+    demo: "assistant",
+    media: {
+      src: "/images/projects/abs-home.jpg",
+      alt: {
+        en: "The assistant's opening screen: a spiral galaxy, the greeting Clear skies, a question box and three suggested questions",
+        es: "Pantalla inicial del asistente: una galaxia espiral, el saludo Clear skies, un cuadro para preguntar y tres preguntas sugeridas",
+      },
+      caption: { en: "Opening screen", es: "Pantalla inicial" },
+      width: 1800,
+      height: 1125,
+    },
+    gallery: [
+      {
+        src: "/images/projects/abs-chat.jpg",
+        alt: {
+          en: "An answer with numbered sources and two lesson cards under it, using a sample question and sample lessons",
+          es: "Una respuesta con fuentes numeradas y dos tarjetas de lecciones debajo, con una pregunta y lecciones de ejemplo",
+        },
+        caption: { en: "An answer and its sources", es: "Una respuesta y sus fuentes" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/abs-phone.jpg",
+        alt: {
+          en: "The assistant on a phone: the opening screen and an answer with sample lessons",
+          es: "El asistente en un celular: la pantalla inicial y una respuesta con lecciones de ejemplo",
+        },
+        caption: { en: "On a phone", es: "En el celular" },
+        width: 1800,
+        height: 1125,
+      },
+    ],
+    ambient: "/images/ambient/abs.webp",
+    glance: [
+      {
+        label: { en: "Status", es: "Estado" },
+        value: { en: "Private beta, not public yet", es: "Beta privada, aún no es público" },
+      },
+      {
+        label: { en: "Library", es: "Biblioteca" },
+        value: {
+          en: "1,000+ lesson videos, 300+ hours",
+          es: "Más de 1000 videos, más de 300 horas",
+        },
+      },
+      {
+        label: { en: "Answers", es: "Respuestas" },
+        value: { en: "Only from the lessons, with sources", es: "Solo de las lecciones, con fuentes" },
+      },
+      {
+        label: { en: "Access", es: "Acceso" },
+        value: { en: "Checked for each member", es: "Se revisa para cada miembro" },
+      },
+      {
+        label: { en: "Built for", es: "Hecho para" },
+        value: { en: "Adam Block Studios, at MemberDev", es: "Adam Block Studios, en MemberDev" },
+      },
+    ],
+  },
+  {
+    slug: "efe16",
+    name: "Efe1:6",
+    tagline: {
+      en: "A site for designing your own Christian planner for 2027",
+      es: "Un sitio para diseñar tu propia agenda cristiana 2027",
+    },
+    summary: {
+      en: "You type your name and it's already on the cover. From there you pick a finished planner or start your own, change anything on it, and turn it around in 3D. The site then lays out every page for the printer.",
+      es: "Escribes tu nombre y ya aparece en la tapa. De ahí eliges una agenda terminada o empiezas la tuya, le cambias lo que quieras y la giras en 3D. Después el sitio arma todas las páginas para la imprenta.",
+    },
+    stack: ["Astro", "JavaScript", "three.js", "WebAssembly", "Cloudflare R2", "Vercel"],
+    status: "In development",
+    featured: true,
+    demo: "planner",
+    media: {
+      src: "/images/projects/efe16-finished.jpg",
+      alt: {
+        en: "Efe1:6's finished planners: a list of ten styles beside a black planner with a gold sunrise and the name Juan Pablo on the cover",
+        es: "Las agendas terminadas de Efe1:6: una lista de diez estilos junto a una agenda negra con un amanecer dorado y el nombre Juan Pablo en la tapa",
+      },
+      caption: { en: "Finished planners", es: "Agendas terminadas" },
+      width: 1800,
+      height: 1125,
+    },
+    gallery: [
+      {
+        src: "/images/projects/efe16-workbench.jpg",
+        alt: {
+          en: "The workbench: cover templates on the left, the planner in the middle, and binding, finish and paper on the right",
+          es: "La mesa de trabajo: plantillas de tapa a la izquierda, la agenda en el centro, y la encuadernación, el acabado y el papel a la derecha",
+        },
+        caption: { en: "Workbench · the cover", es: "Mesa de trabajo · la tapa" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/efe16-pages.jpg",
+        alt: {
+          en: "The workbench on the inside pages: a week across two pages, with modules to drag in",
+          es: "La mesa de trabajo en las páginas interiores: una semana a doble página, con módulos para arrastrar",
+        },
+        caption: { en: "Workbench · the week", es: "Mesa de trabajo · la semana" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/efe16-3d.jpg",
+        alt: {
+          en: "The planner in 3D: navy cloth cover with the name Sara in gold and a ribbon, with controls for cover, stamping, paper and ribbon",
+          es: "La agenda en 3D: tapa de tela azul con el nombre Sara en dorado y una cinta, con controles de tapa, estampado, papel y cinta",
+        },
+        caption: { en: "The planner in 3D", es: "La agenda en 3D" },
+        width: 1800,
+        height: 1125,
+      },
+    ],
+    ambient: "/images/ambient/efe16.webp",
+    glance: [
+      {
+        label: { en: "Status", es: "Estado" },
+        value: { en: "In development", es: "En desarrollo" },
+      },
+      {
+        label: { en: "Language", es: "Idioma" },
+        value: { en: "Spanish, for Colombia", es: "Español, para Colombia" },
+      },
+      {
+        label: { en: "Finished planners", es: "Agendas terminadas" },
+        value: { en: "10, all editable", es: "10, todas editables" },
+      },
+      {
+        label: { en: "Bindings", es: "Encuadernación" },
+        value: { en: "Sewn, ring or soft cover", es: "Cosida, con argolla o flexible" },
+      },
+      {
+        label: { en: "Printing", es: "Impresión" },
+        value: { en: "Laid out page by page as a PDF", es: "Se arma página por página en PDF" },
+      },
+    ],
+  },
+  {
     slug: "giseugc",
     name: "GiseUGC",
     tagline: {
@@ -137,9 +285,8 @@ export const projects: Project<Text>[] = [
     stack: ["React", "TypeScript", "Vite", "GSAP", "Lenis", "three.js", "HLS", "Cloudflare R2"],
     status: "Production",
     link: "https://giselasaldarriaga.com",
-    featured: true,
+    featured: false,
     media: {
-      kind: "image",
       src: "/images/projects/giseugc-home.jpg",
       alt: {
         en: "GiseUGC home page in Spanish: Gisela's portrait, her name, and a vertical video reel",
@@ -187,30 +334,59 @@ export const projects: Project<Text>[] = [
     status: "Production",
     link: "https://budget-expense-seven.vercel.app",
     linkLabel: { en: "Open the app", es: "Abrir la app" },
-    featured: true,
+    featured: false,
     media: {
-      kind: "icon",
-      src: "/images/projects/budget-expense-icon.png",
-      alt: { en: "Budget & Expense app icon", es: "Ícono de la app Budget & Expense" },
-      callouts: [
-        {
-          label: { en: "Currencies", es: "Monedas" },
-          value: { en: "20, EUR as the base", es: "20, con el EUR como base" },
-        },
-        {
-          label: { en: "Budgeting", es: "Presupuesto" },
-          value: { en: "Envelopes, one bar per pool", es: "Sobres, una barra por fondo" },
-        },
-        {
-          label: { en: "Imports", es: "Importación" },
-          value: { en: "CSV and Santander statements", es: "CSV y estados de cuenta de Santander" },
-        },
-        {
-          label: { en: "Net worth", es: "Patrimonio neto" },
-          value: { en: "Next to day-to-day spending", es: "Junto al gasto del día a día" },
-        },
-      ],
+      src: "/images/projects/budget-home.jpg",
+      alt: {
+        en: "Budget & Expense home with sample data: the money available, this month's plan, upcoming payments and trackers",
+        es: "Inicio de Budget & Expense con datos de ejemplo: el dinero disponible, el plan del mes, los próximos pagos y los presupuestos",
+      },
+      caption: { en: "Home", es: "Inicio" },
+      width: 1800,
+      height: 1125,
     },
+    gallery: [
+      {
+        src: "/images/projects/budget-envelopes.jpg",
+        alt: {
+          en: "Budget page with one coloured envelope per category and the plan for the month, with sample data",
+          es: "Página de presupuesto con un sobre de color por categoría y el plan del mes, con datos de ejemplo",
+        },
+        caption: { en: "Envelopes", es: "Sobres" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/budget-insights.jpg",
+        alt: {
+          en: "Insights page with spending day by day and by category, with sample data",
+          es: "Página de análisis con el gasto por día y por categoría, con datos de ejemplo",
+        },
+        caption: { en: "Insights", es: "Análisis" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/budget-wealth.jpg",
+        alt: {
+          en: "Net worth page with accounts, savings, investments and debts, with sample data",
+          es: "Página de patrimonio neto con cuentas, ahorros, inversiones y deudas, con datos de ejemplo",
+        },
+        caption: { en: "Net worth", es: "Patrimonio neto" },
+        width: 1800,
+        height: 1125,
+      },
+      {
+        src: "/images/projects/budget-phone.jpg",
+        alt: {
+          en: "Home, budget and insights on a phone, with sample data",
+          es: "Inicio, presupuesto y análisis en un celular, con datos de ejemplo",
+        },
+        caption: { en: "On a phone", es: "En el celular" },
+        width: 1800,
+        height: 1125,
+      },
+    ],
     ambient: "/images/ambient/budget.webp",
     glance: [
       {
@@ -252,9 +428,8 @@ export const projects: Project<Text>[] = [
     stack: ["React 19", "TypeScript", "Vite", "Supabase", "jsPDF", "Recharts"],
     status: "Production",
     link: "https://jptimetracker.vercel.app",
-    featured: true,
+    featured: false,
     media: {
-      kind: "image",
       src: "/images/projects/jptracker-screen-time-dark.jpg",
       alt: {
         en: "JPTracker week view: a calendar of client tasks, a running timer, and weekly totals",
@@ -315,7 +490,8 @@ export const projects: Project<Text>[] = [
 export type ClientWork<S = string> = {
   name: S;
   description: S;
-  context: string;
+  /** the case study, when there is one */
+  slug?: string;
 };
 
 export const clientWork: ClientWork<Text>[] = [
@@ -325,7 +501,7 @@ export const clientWork: ClientWork<Text>[] = [
       en: "Chat assistants built into WordPress membership sites that answer from the site's own content.",
       es: "Asistentes de chat integrados en sitios de membresía en WordPress, que responden con el contenido del propio sitio.",
     },
-    context: "MemberDev",
+    slug: "abs-assistant",
   },
   {
     name: { en: "Media offload", es: "Medios fuera del servidor" },
@@ -333,7 +509,6 @@ export const clientWork: ClientWork<Text>[] = [
       en: "Moving heavy media off WordPress servers and onto S3 or Cloudflare R2.",
       es: "Sacar los archivos multimedia pesados de los servidores de WordPress y pasarlos a S3 o Cloudflare R2.",
     },
-    context: "MemberDev",
   },
   {
     name: { en: "Migrations", es: "Migraciones" },
@@ -341,7 +516,6 @@ export const clientWork: ClientWork<Text>[] = [
       en: "Moving sites, DNS and databases to new hosts without taking them offline.",
       es: "Mover sitios, DNS y bases de datos a otros servidores sin dejarlos fuera de línea.",
     },
-    context: "MemberDev",
   },
 ];
 

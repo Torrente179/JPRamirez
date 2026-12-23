@@ -78,7 +78,7 @@ export function PhotoStack({ photos, lang }: { photos: AboutPhoto[]; lang: Local
               className="glass-2 absolute inset-x-0 top-0 m-0 h-[400px] rounded-[26px] p-2 transition-[transform,opacity] duration-[900ms] ease-[var(--ease)] md:right-6 md:h-[480px]"
               style={{ transform, opacity, zIndex: n - slot }}
             >
-              <div className="relative h-full overflow-hidden rounded-[19px] bg-[#0d1018]">
+              <div className="relative h-full overflow-hidden rounded-[19px] bg-inset">
                 <Image
                   src={photo.src}
                   alt={slot === 0 ? photo.alt : ""}

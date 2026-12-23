@@ -42,28 +42,28 @@ export default async function StackPage({ params }: PageProps<"/[lang]/stack">) 
         ambient="/images/ambient/clouds.webp"
       />
 
-      <section aria-label={t.tools} className="mx-auto grid max-w-7xl gap-4 px-4 sm:px-8 lg:grid-cols-2">
+      <section aria-label={t.tools} className="mx-auto max-w-7xl px-4 sm:px-8">
         {stackGroups.map((group) => (
           <section
             key={group.id}
             data-reveal
-            className="glass rounded-[26px] p-6 md:p-7"
+            className="grid gap-x-16 gap-y-5 border-t border-white/16 py-9 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:py-12"
             aria-labelledby={`stack-${group.id}`}
           >
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 id={`stack-${group.id}`} className="text-[22px] font-medium tracking-[-0.02em]">
-                {group.title}
-              </h2>
-              <span className="meta nums">{String(group.items.length).padStart(2, "0")}</span>
-            </div>
-            <ul className="mt-4">
+            <h2
+              id={`stack-${group.id}`}
+              className="text-[clamp(1.6rem,2.5vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.035em]"
+            >
+              {group.title}
+            </h2>
+            <ul className="flex flex-wrap gap-x-9 gap-y-4 md:pt-1">
               {group.items.map((item) => (
                 <li
                   key={item.name}
-                  className="flex items-baseline justify-between gap-4 border-t border-white/8 py-3"
+                  className="flex flex-col"
                 >
-                  <span className="text-base">{item.name}</span>
-                  {item.note && <span className="meta text-right">{item.note}</span>}
+                  <span className="text-lg leading-[1.4]">{item.name}</span>
+                  {item.note && <span className="meta">{item.note}</span>}
                 </li>
               ))}
             </ul>
@@ -72,8 +72,8 @@ export default async function StackPage({ params }: PageProps<"/[lang]/stack">) 
       </section>
 
       <section className="relative isolate overflow-clip pt-32 pb-28 md:pt-44 md:pb-40">
-        <div className="absolute inset-x-[10%] top-36 -z-10 h-[460px]">
-          <Ambient src="/images/ambient/hero.webp" opacity={0.35} />
+        <div className="absolute inset-0 -z-10">
+          <Ambient src="/images/ambient/stone.webp" opacity={0.42} />
         </div>
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <SectionHeading
@@ -90,7 +90,7 @@ export default async function StackPage({ params }: PageProps<"/[lang]/stack">) 
                 key={block.title}
                 data-reveal
                 className={
-                  "glass-2 flex min-h-64 flex-col gap-4 rounded-[26px] p-7 md:p-8 " +
+                  "glass-2 flex flex-col gap-4 rounded-[26px] p-7 md:p-8 " +
                   (i === 0
                     ? "md:[transform:rotateY(6deg)] md:origin-right"
                     : i === 2
@@ -98,7 +98,6 @@ export default async function StackPage({ params }: PageProps<"/[lang]/stack">) 
                       : "")
                 }
               >
-                <span className="meta text-brand">0{i + 1}</span>
                 <h3 className="text-2xl font-medium tracking-[-0.025em]">{block.title}</h3>
                 <p className="text-[15px] leading-[1.75] text-muted-foreground">{block.body}</p>
               </div>

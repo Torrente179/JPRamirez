@@ -1,0 +1,26 @@
+---
+title: Efe1:6
+---
+
+Efe1:6 is a site where someone designs their own Christian planner for 2027 and gets it as a printed book. The name is short for Ephesians 1:6 in Spanish. I wanted it to feel like handling a real object, so the first thing you do is type your name and watch it land on a cover.
+
+## What it does
+
+- There are ten finished planners to start from, each arranged for a different way of using a week
+- The **workbench** lets you change the cover, the text, the verses, the images and the colors, and move anything by dragging it
+- The inside pages can be edited too, with modules for the week, the month, the day, habits and prayer
+- You choose the binding, the cover finish, the paper, the ribbon and the elastic, and the price updates as you go
+- You can flip through the planner on screen or turn it around in 3D and open the cover by its edge
+- Birthdays and other dates you add show up on the right day inside
+
+## Build notes
+
+It's built with Astro, and most of it is plain JavaScript. The 3D view uses three.js, and the book in it has the measurements of a real hardcover, down to the 2.2 mm boards and the 7 mm hinge. Many of the covers are drawn in code instead of being pictures, so they stay sharp at any print size.
+
+There's an advanced mode for people who know layout software. It opens the same cover in a full design editor that runs in the browser with WebAssembly.
+
+When someone places an order, a private panel puts together the whole book with that person's dates and prepares it as a PDF for the printer.
+
+## Status
+
+It's in development. The design tools work from start to finish, and orders and payments still run in test mode. The prices you can see in the screenshots aren't final. The site is in Spanish because it's for Colombia.

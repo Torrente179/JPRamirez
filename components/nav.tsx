@@ -43,7 +43,7 @@ export function Nav({ lang, path: fixedPath }: { lang: Locale; path?: string }) 
         <nav
           aria-label={t.primary}
           style={{ viewTransitionName: "site-nav" }}
-          className="glass-blur pointer-events-auto flex items-center gap-1 rounded-full border border-white/14 bg-[rgba(12,15,23,0.84)] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_-20px_rgba(0,0,0,0.6)]"
+          className="glass-blur pointer-events-auto flex items-center gap-1 rounded-full border border-white/14 bg-[rgba(20,17,15,0.84)] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_-20px_rgba(0,0,0,0.6)]"
         >
           <Link
             href={localePath(lang, "/")}
@@ -97,7 +97,7 @@ export function Nav({ lang, path: fixedPath }: { lang: Locale; path?: string }) 
           href={localePath(lang, "/")}
           aria-label={t.home}
           style={{ viewTransitionName: "site-appbar" }}
-          className="glass-blur pointer-events-auto flex min-h-11 items-center rounded-full border border-white/16 bg-[rgba(12,15,23,0.86)] px-4 font-semibold tracking-[-0.02em]"
+          className="glass-blur pointer-events-auto flex min-h-11 items-center rounded-full border border-white/16 bg-[rgba(20,17,15,0.86)] px-4 font-semibold tracking-[-0.02em]"
         >
           jp<span className="text-brand">·</span>
         </Link>
@@ -105,11 +105,11 @@ export function Nav({ lang, path: fixedPath }: { lang: Locale; path?: string }) 
           <LangToggle
             lang={lang}
             path={path}
-            className="glass-blur pointer-events-auto h-11 border border-white/16 bg-[rgba(12,15,23,0.86)] [view-transition-name:site-lang]"
+            className="glass-blur pointer-events-auto h-11 border border-white/16 bg-[rgba(20,17,15,0.86)] [view-transition-name:site-lang]"
           />
           <span
             style={{ viewTransitionName: "site-clock" }}
-            className="glass-blur pointer-events-auto flex min-h-11 items-center gap-2 rounded-full border border-white/16 bg-[rgba(12,15,23,0.86)] px-3.5 font-mono text-xs text-muted-foreground"
+            className="glass-blur pointer-events-auto flex min-h-11 items-center gap-2 rounded-full border border-white/16 bg-[rgba(20,17,15,0.86)] px-3.5 font-mono text-xs text-muted-foreground"
           >
             Málaga <MalagaClock />
           </span>

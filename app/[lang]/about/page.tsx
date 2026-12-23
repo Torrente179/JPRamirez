@@ -77,7 +77,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <>
       <section className="relative isolate overflow-clip pt-32 pb-24 md:pt-44 md:pb-32">
         <div className="absolute inset-x-0 top-0 -z-10 h-[1000px]">
-          <Ambient src="/images/ambient/sunset.webp" opacity={0.45} fade="bottom" className="enter-fade" />
+          <Ambient src="/images/ambient/sunset.webp" opacity={0.7} fade="bottom" className="enter-fade" />
         </div>
         <div className="mx-auto flex max-w-7xl flex-wrap items-start gap-x-20 gap-y-16 px-4 sm:px-8">
           {/* JP's own letter. Keep his wording. */}
@@ -155,12 +155,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           title={t.recommendations}
           aside={<p className="meta">{fill(t.onLinkedIn, { n: recommendations.length })}</p>}
         />
-        <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
+        {/* phone: one at a time, swiped sideways; wider screens read them as columns */}
+        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:block md:columns-2 md:gap-4 md:overflow-visible md:px-0 lg:columns-3">
           {recommendations.map((rec) => (
             <figure
               key={rec.name}
               data-reveal
-              className="glass mb-4 break-inside-avoid rounded-[24px] p-6 md:p-7"
+              className="glass w-[84vw] max-w-[380px] flex-none snap-start break-inside-avoid rounded-[24px] p-6 md:mb-4 md:w-auto md:max-w-none md:p-7"
             >
               <blockquote lang="en" className="text-[15px] leading-[1.75] text-muted-foreground">
                 “{rec.quote}”
@@ -185,16 +186,16 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
       <section className="mx-auto max-w-7xl px-4 pt-24 pb-28 sm:px-8 md:pt-32 md:pb-40">
         <SectionHeading title={t.education} size="md" />
-        <ul data-reveal className="glass rounded-[24px] px-6 md:px-7">
+        <ul data-reveal className="border-y border-white/14">
           {education.map((item, i) => (
             <li
               key={item.title}
               className={
-                "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 " +
+                "flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-6 " +
                 (i > 0 ? "border-t border-white/9" : "")
               }
             >
-              <span className="text-[17px] font-medium">{item.title}</span>
+              <span className="text-xl font-medium tracking-[-0.02em]">{item.title}</span>
               <span className="meta">
                 {item.org}
                 {item.year && ` · ${item.year}`}

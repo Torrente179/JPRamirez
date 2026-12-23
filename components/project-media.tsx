@@ -1,20 +1,19 @@
 import Image from "next/image";
 import { ViewTransition } from "react";
-import { Ambient } from "@/components/ambient";
 import type { Project } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
 
-type Variant = "card" | "frame" | "hero";
+type Variant = "tile" | "frame" | "hero";
 
 const sizes: Record<Variant, string> = {
-  card: "(min-width: 1024px) 300px, 80vw",
-  frame: "(min-width: 1024px) 640px, 92vw",
+  tile: "(min-width: 1280px) 400px, (min-width: 768px) 31vw, 92vw",
+  frame: "(min-width: 1280px) 800px, (min-width: 1024px) 60vw, 92vw",
   hero: "(min-width: 1280px) 1260px, 96vw",
 };
 
 /**
  * A project's picture. The same `name` is used on Home, Projects and the case
- * study, so the browser morphs it from card to hero during navigation.
+ * study, so the browser morphs it from one to the other during navigation.
  */
 export function ProjectMedia({
   project,
@@ -34,75 +33,21 @@ export function ProjectMedia({
     <ViewTransition name={`media-${project.slug}`} share="media">
       <div
         className={cn(
-          "relative overflow-hidden bg-[#0a0b10]",
-          hero ? "rounded-[20px]" : "rounded-[16px]",
-          media.kind === "image" && hero ? "" : "aspect-[16/10]",
-          hero && media.kind !== "image" && "aspect-auto md:aspect-[16/8]",
+          "relative overflow-hidden bg-inset",
+          hero ? "rounded-[20px]" : "aspect-[16/10] rounded-[16px]",
           className,
         )}
-        style={
-          media.kind === "image" && hero
-            ? { aspectRatio: `${media.width} / ${media.height}` }
-            : undefined
-        }
+        style={hero ? { aspectRatio: `${media.width} / ${media.height}` } : undefined}
       >
-        {media.kind === "image" && (
-          <Image
-            src={media.src}
-            alt={media.alt}
-            fill
-            sizes={sizes[variant]}
-            preload={preload}
-            quality={hero ? 85 : 75}
-            className="object-cover object-left-top"
-          />
-        )}
-
-        {media.kind === "icon" &&
-          (hero ? (
-            <div className="relative flex h-full min-h-[340px] flex-col items-center justify-center gap-8 p-6 md:block md:min-h-0 md:p-0">
-              <Ambient src={project.ambient} opacity={0.45} fade={false} />
-              <Image
-                src={media.src}
-                alt={media.alt}
-                width={512}
-                height={512}
-                preload={preload}
-                className="relative size-28 rounded-[28px] shadow-[0_40px_80px_rgba(0,0,0,0.55)] md:absolute md:top-1/2 md:left-1/2 md:size-48 md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[44px]"
-              />
-              <ul className="relative grid w-full gap-2 sm:grid-cols-2 md:contents">
-                {media.callouts.map((c, i) => (
-                  <li
-                    key={c.label}
-                    className={cn(
-                      "glass rounded-2xl px-4 py-3 text-[15px] md:absolute md:bg-white/8",
-                      i === 0 && "md:top-[20%] md:left-[11%]",
-                      i === 1 && "md:top-[26%] md:right-[11%]",
-                      i === 2 && "md:bottom-[20%] md:left-[16%]",
-                      i === 3 && "md:right-[15%] md:bottom-[18%]",
-                    )}
-                  >
-                    <span className="block meta text-[11px]">{c.label}</span>
-                    {c.value}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Image
-                src={media.src}
-                alt={media.alt}
-                width={512}
-                height={512}
-                sizes="120px"
-                className={cn(
-                  "rounded-[22%] shadow-[0_24px_48px_rgba(0,0,0,0.5)]",
-                  variant === "frame" ? "size-32 md:size-36" : "size-20",
-                )}
-              />
-            </div>
-          ))}
+        <Image
+          src={media.src}
+          alt={media.alt}
+          fill
+          sizes={sizes[variant]}
+          preload={preload}
+          quality={hero ? 85 : 75}
+          className="object-cover object-left-top"
+        />
       </div>
     </ViewTransition>
   );

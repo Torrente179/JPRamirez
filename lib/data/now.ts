@@ -1,51 +1,5 @@
 import type { Text } from "@/lib/i18n";
 
-export type StatusCard<S = string> = {
-  label: S;
-  tone: "ok" | "brand";
-  title: S;
-  body: S;
-  /** unprefixed path; the page adds the language */
-  href: string;
-  meta: S;
-};
-
-export const statusBoard: StatusCard<Text>[] = [
-  {
-    label: { en: "Now", es: "Ahora" },
-    tone: "brand",
-    title: { en: "Learning AI systems", es: "Aprendiendo sistemas de IA" },
-    body: {
-      en: "I'm going deep on coding agents and on getting reliable answers out of models.",
-      es: "Me estoy metiendo a fondo en los agentes de programación y en cómo obtener respuestas confiables de los modelos.",
-    },
-    href: "/now",
-    meta: { en: "studying", es: "estudiando" },
-  },
-  {
-    label: { en: "Work", es: "Trabajo" },
-    tone: "ok",
-    title: { en: "MemberDev", es: "MemberDev" },
-    body: {
-      en: "I run the hosting and day-to-day of WordPress membership sites, and I build the AI chat on them.",
-      es: "Me encargo del hosting y del día a día de sitios de membresía en WordPress, y desarrollo su chat de IA.",
-    },
-    href: "/experience",
-    meta: { en: "since 2023", es: "desde 2023" },
-  },
-  {
-    label: { en: "Shipping", es: "Lanzamiento" },
-    tone: "brand",
-    title: { en: "QBank", es: "QBank" },
-    body: {
-      en: "The question bank I built for Obesity Medicine Review went live on 1 October. Members answered 163,000 questions in the first two weeks.",
-      es: "El banco de preguntas que desarrollé para Obesity Medicine Review se lanzó el 1 de octubre. En las dos primeras semanas, los miembros respondieron 163 000 preguntas.",
-    },
-    href: "/projects/qbank",
-    meta: { en: "live", es: "en producción" },
-  },
-];
-
 export type StudyTopic<S = string> = {
   id: number;
   short: S;
